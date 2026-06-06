@@ -1,0 +1,634 @@
+from pathlib import Path
+
+html = r"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kasturi Foods | Vegetarian Restaurant Chhatarpur</title>
+  <meta name="description" content="Kasturi Foods - Vegetarian restaurant near Tivoli Garden Resort Hotel, Rajpur, Chhatarpur, New Delhi. Rated 4.9 with 274 reviews." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#070704;
+      --panel:rgba(255,255,255,.08);
+      --line:rgba(255,255,255,.15);
+      --text:#fffaf0;
+      --muted:#d7c8a7;
+      --gold:#f8c96a;
+      --cream:#fff2d2;
+      --saffron:#ef7d1a;
+      --green:#36b86b;
+      --deep:#15351f;
+      --whatsapp:#25D366;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Inter,system-ui,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+      perspective:1200px;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      z-index:-5;
+      background:
+        radial-gradient(circle at 16% 12%,rgba(54,184,107,.30),transparent 28%),
+        radial-gradient(circle at 86% 12%,rgba(248,201,106,.22),transparent 26%),
+        radial-gradient(circle at 50% 90%,rgba(239,125,26,.28),transparent 34%),
+        linear-gradient(140deg,#030402,#101207 52%,#050402);
+    }
+
+    body::after{
+      content:"";
+      position:fixed;
+      inset:0;
+      z-index:-4;
+      background-image:
+        linear-gradient(rgba(255,242,210,.035) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,242,210,.035) 1px,transparent 1px);
+      background-size:52px 52px;
+      mask-image:linear-gradient(to bottom,rgba(0,0,0,.95),rgba(0,0,0,.35),transparent);
+      pointer-events:none;
+    }
+
+    .orb{
+      position:fixed;
+      width:440px;height:440px;border-radius:50%;
+      filter:blur(82px);
+      opacity:.62;
+      z-index:-3;
+      animation:floatOrb 9s ease-in-out infinite alternate;
+      pointer-events:none;
+    }
+    .orb.one{left:-150px;top:100px;background:rgba(54,184,107,.38)}
+    .orb.two{right:-160px;bottom:90px;background:rgba(248,201,106,.28);animation-delay:1.4s}
+    .orb.three{left:38%;top:66%;background:rgba(239,125,26,.22);animation-delay:.8s}
+    @keyframes floatOrb{to{transform:translate3d(38px,-46px,0) scale(1.12)}}
+
+    a{text-decoration:none;color:inherit}
+
+    nav{
+      width:min(1200px,92%);
+      margin:22px auto 0;
+      padding:14px 16px;
+      border:1px solid var(--line);
+      border-radius:28px;
+      background:rgba(8,12,5,.68);
+      backdrop-filter:blur(22px);
+      box-shadow:0 24px 70px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.1);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:14px;
+      z-index:50;
+    }
+    .brand{display:flex;align-items:center;gap:13px;font-weight:950}
+    .logo{
+      width:50px;height:50px;border-radius:18px;
+      display:grid;place-items:center;
+      font-family:Cinzel,serif;
+      color:#101005;
+      background:linear-gradient(135deg,var(--cream),var(--gold),var(--green));
+      box-shadow:0 0 38px rgba(248,201,106,.32), inset 0 2px 8px rgba(255,255,255,.55);
+      transform:rotate(-7deg);
+    }
+    .brand small{display:block;color:#c9bb99;font-weight:750;font-size:12px;margin-top:2px}
+    .navlinks{display:flex;gap:24px;align-items:center}
+    .navlinks a{color:#eadcc8;font-weight:850;font-size:14px}
+    .navlinks a:hover{color:var(--gold)}
+
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:14px 22px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.13);
+      color:#101005;font-weight:950;
+      background:linear-gradient(135deg,var(--cream),var(--gold),var(--saffron));
+      box-shadow:0 18px 44px rgba(239,125,26,.24);
+      transition:.25s ease;white-space:nowrap;
+    }
+    .btn:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 28px 70px rgba(239,125,26,.35)}
+    .btn.dark{background:rgba(255,255,255,.08);color:var(--text);box-shadow:none}
+    .btn.whatsapp{background:var(--whatsapp);color:white}
+
+    .hero{
+      width:min(1200px,92%);
+      margin:74px auto 0;
+      display:grid;
+      grid-template-columns:1.02fr .98fr;
+      gap:42px;
+      align-items:center;
+      min-height:720px;
+    }
+
+    .badge{
+      display:inline-flex;gap:10px;align-items:center;
+      padding:10px 15px;border-radius:999px;
+      border:1px solid rgba(248,201,106,.35);
+      background:rgba(248,201,106,.1);
+      color:#ffe3a7;font-weight:900;font-size:14px;
+      margin-bottom:22px;
+    }
+
+    h1{
+      font-family:Cinzel,serif;
+      font-size:clamp(48px,7vw,92px);
+      line-height:.98;letter-spacing:.2px;text-transform:uppercase;
+      text-shadow:0 20px 70px rgba(0,0,0,.72);
+    }
+
+    .shine{
+      background:linear-gradient(120deg,#fff4d8 0%,#f8c96a 35%,#36b86b 70%,#fff2d2 100%);
+      background-size:220% 100%;
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      animation:shine 4.4s linear infinite;
+    }
+    @keyframes shine{to{background-position:220% 0}}
+
+    .sub{
+      max-width:650px;margin:26px 0 30px;
+      color:var(--muted);font-size:18px;line-height:1.8;
+    }
+    .actions{display:flex;gap:14px;flex-wrap:wrap}
+
+    .stats{
+      display:grid;grid-template-columns:repeat(3,1fr);
+      gap:14px;margin-top:36px;max-width:650px;
+    }
+    .stat{
+      padding:19px;border:1px solid var(--line);border-radius:24px;
+      background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.04));
+      box-shadow:0 24px 70px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.08);
+      transition:.28s ease;transform-style:preserve-3d;
+    }
+    .stat:hover{transform:translateY(-8px) rotateX(8deg)}
+    .stat b{display:block;color:var(--gold);font-size:30px}
+    .stat span{display:block;color:#cab79b;font-size:13px;font-weight:850;margin-top:3px}
+
+    .hero-stage{position:relative;min-height:650px;transform-style:preserve-3d}
+    .dish-card{
+      position:absolute;inset:8px 12px 26px 36px;
+      border-radius:46px;border:1px solid rgba(255,255,255,.18);
+      background:
+        linear-gradient(to bottom,rgba(0,0,0,.02),rgba(0,0,0,.75)),
+        url("https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=1200&q=88");
+      background-size:cover;background-position:center;
+      box-shadow:0 58px 125px rgba(0,0,0,.62), -20px 20px 0 rgba(255,255,255,.045), inset 0 1px 0 rgba(255,255,255,.18);
+      transform:rotateY(-13deg) rotateX(6deg);
+      overflow:hidden;animation:cardFloat 5s ease-in-out infinite alternate;
+    }
+    @keyframes cardFloat{
+      from{transform:rotateY(-13deg) rotateX(6deg) translateY(0)}
+      to{transform:rotateY(-8deg) rotateX(3deg) translateY(-18px)}
+    }
+    .dish-card::after{
+      content:"";position:absolute;inset:0;
+      background:linear-gradient(115deg,transparent 0%,rgba(255,255,255,.14) 36%,transparent 48%);
+      transform:translateX(-78%);animation:scan 4.5s infinite;
+    }
+    @keyframes scan{65%,100%{transform:translateX(95%)}}
+
+    .hero-info{
+      position:absolute;left:0;right:32px;bottom:20px;margin:auto;width:88%;
+      padding:24px;border-radius:30px;background:rgba(8,12,5,.64);
+      backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.18);
+      box-shadow:0 25px 70px rgba(0,0,0,.36);
+    }
+    .hero-info h3{font-size:28px;margin-bottom:9px}
+    .hero-info p{color:#ead8bd;line-height:1.65}
+
+    .plate{
+      position:absolute;right:-20px;top:72px;width:190px;height:190px;border-radius:50%;
+      background:
+        radial-gradient(circle at 50% 50%,rgba(255,255,255,.12) 0 26%,transparent 27%),
+        radial-gradient(circle at 50% 50%,#f0d9ad 0 48%,#3c8d50 49% 55%,#fff3cf 56% 67%,#2a1309 68%);
+      box-shadow:0 35px 55px rgba(0,0,0,.55), inset 0 8px 24px rgba(255,255,255,.2);
+      animation:spinPlate 8s linear infinite;transform-style:preserve-3d;
+    }
+    .plate::before{
+      content:"🥘";position:absolute;inset:0;display:grid;place-items:center;
+      font-size:78px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3));
+    }
+    @keyframes spinPlate{
+      0%{transform:rotateZ(0deg) translateY(0)}
+      50%{transform:rotateZ(180deg) translateY(-18px)}
+      100%{transform:rotateZ(360deg) translateY(0)}
+    }
+
+    .floating-chip{
+      position:absolute;left:2px;top:62px;padding:17px 18px;border-radius:22px;
+      background:rgba(8,12,5,.63);border:1px solid rgba(255,255,255,.18);
+      backdrop-filter:blur(18px);box-shadow:0 25px 70px rgba(0,0,0,.35);
+      font-weight:950;animation:bob 3.8s ease-in-out infinite alternate;
+    }
+    .floating-chip span{color:var(--gold)}
+    @keyframes bob{to{transform:translateY(-18px)}}
+
+    section{width:min(1200px,92%);margin:96px auto}
+    .section-head{
+      display:flex;justify-content:space-between;align-items:flex-end;
+      gap:24px;margin-bottom:30px;
+    }
+    .section-head h2{
+      font-family:Cinzel,serif;font-size:clamp(38px,5vw,66px);
+      line-height:1;text-transform:uppercase;
+    }
+    .section-head p{max-width:540px;color:var(--muted);line-height:1.75}
+
+    .reveal{opacity:0;transform:translateY(42px) scale(.98);transition:900ms cubic-bezier(.2,.8,.2,1)}
+    .reveal.show{opacity:1;transform:translateY(0) scale(1)}
+
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{
+      position:relative;padding:30px;min-height:242px;border-radius:32px;
+      border:1px solid var(--line);
+      background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
+      box-shadow:0 28px 80px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.10);
+      overflow:hidden;transform-style:preserve-3d;transition:.28s ease;
+    }
+    .card::before{
+      content:"";position:absolute;inset:-2px;
+      background:radial-gradient(circle at 18% 18%,rgba(248,201,106,.24),transparent 34%);
+      opacity:0;transition:.28s ease;
+    }
+    .card:hover{transform:translateY(-10px) rotateX(6deg) rotateY(-5deg);border-color:rgba(248,201,106,.5)}
+    .card:hover::before{opacity:1}
+    .icon{
+      position:relative;width:62px;height:62px;border-radius:21px;display:grid;place-items:center;
+      background:linear-gradient(135deg,rgba(248,201,106,.28),rgba(54,184,107,.22));
+      border:1px solid rgba(248,201,106,.28);
+      box-shadow:0 16px 40px rgba(54,184,107,.15);
+      font-size:28px;margin-bottom:22px;transform:translateZ(30px);
+    }
+    .card h3{position:relative;font-size:23px;margin-bottom:13px;transform:translateZ(24px)}
+    .card p{position:relative;color:var(--muted);line-height:1.7;transform:translateZ(18px)}
+
+    .menu{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .food{
+      border-radius:34px;border:1px solid var(--line);
+      background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.045));
+      overflow:hidden;box-shadow:0 30px 85px rgba(0,0,0,.31), inset 0 1px 0 rgba(255,255,255,.10);
+      transition:.28s ease;
+    }
+    .food:hover{transform:translateY(-10px) rotateX(4deg);border-color:rgba(248,201,106,.5)}
+    .food-img{height:220px;background-size:cover;background-position:center;position:relative}
+    .food-img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75),transparent 65%)}
+    .food-body{padding:24px}
+    .food-body h3{font-size:23px;margin-bottom:9px}
+    .food-body p{color:var(--muted);line-height:1.65;margin-bottom:14px}
+    .price{color:var(--gold);font-weight:950;font-size:22px}
+
+    .showcase{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+    .big-panel{
+      min-height:470px;border-radius:40px;border:1px solid var(--line);
+      background:
+        linear-gradient(to right,rgba(0,0,0,.25),rgba(0,0,0,.74)),
+        url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=88");
+      background-size:cover;background-position:center;padding:36px;display:flex;align-items:flex-end;
+      box-shadow:0 34px 100px rgba(0,0,0,.37), inset 0 1px 0 rgba(255,255,255,.13);
+    }
+    .big-panel h2{font-family:Cinzel,serif;font-size:58px;line-height:1;text-transform:uppercase;margin-bottom:10px}
+    .big-panel p{max-width:560px;color:#ead8bd;line-height:1.7}
+    .side-stack{display:grid;gap:18px}
+    .mini-panel{
+      padding:29px;border-radius:34px;min-height:226px;border:1px solid var(--line);
+      background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.045));
+      box-shadow:0 28px 80px rgba(0,0,0,.29), inset 0 1px 0 rgba(255,255,255,.10);
+    }
+    .mini-panel b{font-size:44px;color:var(--gold)}
+    .mini-panel p{color:var(--muted);line-height:1.7;margin-top:10px}
+
+    .cta{
+      position:relative;overflow:hidden;border-radius:42px;padding:48px;
+      display:flex;justify-content:space-between;align-items:center;gap:24px;
+      border:1px solid rgba(248,201,106,.34);
+      background:
+        linear-gradient(135deg,rgba(21,53,31,.88),rgba(54,184,107,.70),rgba(248,201,106,.62)),
+        url("https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=1400&q=88");
+      background-size:cover;background-position:center;background-blend-mode:multiply;
+      box-shadow:0 38px 120px rgba(54,184,107,.20);
+    }
+    .cta h2{font-family:Cinzel,serif;font-size:58px;line-height:1;text-transform:uppercase}
+    .cta p{max-width:570px;line-height:1.75;color:#fff3df}
+    .cta .btn{background:white;color:#101005}
+
+    .contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px}
+    .contact-box{
+      padding:31px;border-radius:34px;border:1px solid var(--line);
+      background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.045));
+      box-shadow:0 30px 85px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.10);
+    }
+    .contact-box h3{font-size:28px;margin-bottom:14px}
+    .info{display:grid;gap:13px;margin-top:18px}
+    .info div{
+      padding:15px;border-radius:19px;border:1px solid rgba(255,255,255,.10);
+      background:rgba(0,0,0,.23);color:#ead8bd;line-height:1.55;
+    }
+    iframe{width:100%;height:410px;border:0;border-radius:30px;filter:saturate(.95) contrast(1.05)}
+
+    footer{
+      width:min(1200px,92%);margin:60px auto 28px;padding-top:24px;
+      display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+      border-top:1px solid var(--line);color:#c6b496;font-weight:750;
+    }
+
+    .sticky{
+      position:fixed;right:22px;bottom:22px;z-index:99;width:64px;height:64px;border-radius:50%;
+      display:grid;place-items:center;color:white;background:var(--whatsapp);
+      text-decoration:none;font-size:29px;font-weight:950;
+      box-shadow:0 18px 44px rgba(37,211,102,.36);animation:pulse 1.8s infinite;
+    }
+    @keyframes pulse{50%{transform:scale(1.08)}}
+
+    @media(max-width:930px){
+      .navlinks{display:none}
+      .hero{grid-template-columns:1fr;margin-top:46px;min-height:auto}
+      .hero-stage{min-height:560px}
+      .dish-card{inset:20px 0 20px 0;transform:none}
+      .stats,.grid,.menu,.showcase,.contact{grid-template-columns:1fr}
+      .section-head{display:block}
+      .section-head p{margin-top:12px}
+      .cta{display:block;padding:34px}
+      .cta .btn{margin-top:20px}
+    }
+
+    @media(max-width:560px){
+      .brand small{display:none}
+      .brand div:nth-child(2){max-width:190px}
+      .btn{padding:12px 16px;font-size:13px}
+      .hero-stage{min-height:470px}
+      .plate{width:150px;height:150px;right:-28px}
+      .plate::before{font-size:58px}
+      .floating-chip{left:8px;top:35px}
+      .stats{grid-template-columns:1fr}
+      .cta h2,.big-panel h2{font-size:40px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+  <div class="orb three"></div>
+
+  <nav>
+    <div class="brand">
+      <div class="logo">KF</div>
+      <div>
+        <div>KASTURI FOODS</div>
+        <small>Pure Veg • Chhatarpur • ₹1–200</small>
+      </div>
+    </div>
+    <div class="navlinks">
+      <a href="#special">Specials</a>
+      <a href="#menu">Menu</a>
+      <a href="#ambience">Ambience</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="btn" href="https://wa.me/919319594040?text=Hi%20Kasturi%20Foods%2C%20I%20want%20to%20place%20an%20order." target="_blank">Order Now</a>
+  </nav>
+
+  <main class="hero">
+    <div>
+      <div class="badge">⭐ 4.9 Rated • 274 Reviews • Vegetarian Restaurant</div>
+      <h1>Pure Veg.<br><span class="shine">Fresh Taste.</span><br>Desi Happiness.</h1>
+      <p class="sub">
+        Welcome to <b>Kasturi Foods</b> — a vegetarian restaurant near Tivoli Garden Resort Hotel, Rajpur, Chhatarpur. Fresh, budget-friendly and delicious veg food made for everyday cravings.
+      </p>
+      <div class="actions">
+        <a class="btn whatsapp" href="https://wa.me/919319594040?text=Hi%20Kasturi%20Foods%2C%20please%20share%20your%20menu." target="_blank">WhatsApp Menu</a>
+        <a class="btn dark" href="#menu">View Specials</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>4.9★</b><span>Google Rating</span></div>
+        <div class="stat"><b>274</b><span>Reviews</span></div>
+        <div class="stat"><b>₹1–200</b><span>Budget Friendly</span></div>
+      </div>
+    </div>
+
+    <div class="hero-stage">
+      <div class="dish-card">
+        <div class="hero-info">
+          <h3>Fresh Vegetarian Food. Homely Taste.</h3>
+          <p>Perfect for quick bites, family snacks, lunch, dinner and takeaway orders.</p>
+        </div>
+      </div>
+      <div class="plate"></div>
+      <div class="floating-chip">Customer Favourite<br><span>Pure Veg Meals</span></div>
+    </div>
+  </main>
+
+  <section id="special" class="reveal">
+    <div class="section-head">
+      <h2>Why Choose Kasturi Foods</h2>
+      <p>A clean and premium online presence for a trusted vegetarian restaurant in Chhatarpur.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="icon">🥗</div>
+        <h3>Pure Vegetarian</h3>
+        <p>Fresh vegetarian dishes for customers who love simple, tasty and satisfying food.</p>
+      </div>
+      <div class="card">
+        <div class="icon">⭐</div>
+        <h3>Highly Rated</h3>
+        <p>4.9 rating with 274 reviews helps new customers trust the restaurant quickly.</p>
+      </div>
+      <div class="card">
+        <div class="icon">💸</div>
+        <h3>Budget Friendly</h3>
+        <p>Affordable ₹1–200 price range makes it perfect for daily meals and quick orders.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📦</div>
+        <h3>Takeaway Orders</h3>
+        <p>Easy call and WhatsApp options for menu, ordering and pickup queries.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🍛</div>
+        <h3>Fresh Taste</h3>
+        <p>Restaurant-style flavour with homely comfort for regular food lovers.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📍</div>
+        <h3>Easy Location</h3>
+        <p>Located near Tivoli Garden Resort Hotel, Rajpur, Chhatarpur, New Delhi.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="reveal">
+    <div class="section-head">
+      <h2>Popular Menu</h2>
+      <p>Demo food items. Real menu photos and prices can be added after owner approval.</p>
+    </div>
+
+    <div class="menu">
+      <div class="food">
+        <div class="food-img" style="background-image:url('https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=900&q=85')"></div>
+        <div class="food-body">
+          <h3>Paneer Tikka</h3>
+          <p>Smoky paneer with masala, herbs and classic veg flavour.</p>
+          <div class="price">₹---</div>
+        </div>
+      </div>
+
+      <div class="food">
+        <div class="food-img" style="background-image:url('https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=85')"></div>
+        <div class="food-body">
+          <h3>Dal Makhani</h3>
+          <p>Slow-cooked, buttery and rich comfort food favourite.</p>
+          <div class="price">₹---</div>
+        </div>
+      </div>
+
+      <div class="food">
+        <div class="food-img" style="background-image:url('https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85')"></div>
+        <div class="food-body">
+          <h3>Veg Snacks</h3>
+          <p>Hot snacks for quick bites, evening cravings and takeaway.</p>
+          <div class="price">₹---</div>
+        </div>
+      </div>
+
+      <div class="food">
+        <div class="food-img" style="background-image:url('https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=900&q=85')"></div>
+        <div class="food-body">
+          <h3>Veg Curry</h3>
+          <p>Rich curry taste with fresh ingredients and desi spices.</p>
+          <div class="price">₹---</div>
+        </div>
+      </div>
+
+      <div class="food">
+        <div class="food-img" style="background-image:url('https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=900&q=85')"></div>
+        <div class="food-body">
+          <h3>Veg Rice Bowl</h3>
+          <p>Simple, filling and budget-friendly meal option.</p>
+          <div class="price">₹---</div>
+        </div>
+      </div>
+
+      <div class="food">
+        <div class="food-img" style="background-image:url('https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=900&q=85')"></div>
+        <div class="food-body">
+          <h3>Sweet Treats</h3>
+          <p>A sweet finish after a tasty vegetarian meal.</p>
+          <div class="price">₹---</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ambience" class="reveal">
+    <div class="showcase">
+      <div class="big-panel">
+        <div>
+          <h2>Fresh Food, Friendly Vibe</h2>
+          <p>Add real shop photos here to make the website feel even more trusted and professional.</p>
+        </div>
+      </div>
+      <div class="side-stack">
+        <div class="mini-panel">
+          <b>4.9★</b>
+          <p>Strong rating can be highlighted to impress customers instantly.</p>
+        </div>
+        <div class="mini-panel">
+          <b>₹1–200</b>
+          <p>Affordable food range makes Kasturi Foods easy to choose for daily cravings.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="cta">
+      <div>
+        <h2>Hungry? Order Now</h2>
+        <p>Call or send a WhatsApp message to ask for menu, food availability, takeaway and order details.</p>
+      </div>
+      <a class="btn" href="https://wa.me/919319594040?text=Hi%20Kasturi%20Foods%2C%20I%20want%20to%20place%20an%20order." target="_blank">WhatsApp Order</a>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal">
+    <div class="section-head">
+      <h2>Contact & Location</h2>
+      <p>Gate no 3, near Tivoli Garden Resort Hotel, Rajpur, Chhatarpur, New Delhi, Delhi 110068.</p>
+    </div>
+
+    <div class="contact">
+      <div class="contact-box">
+        <h3>Kasturi Foods Details</h3>
+        <p style="color:#d7c8a7;line-height:1.7">Call or WhatsApp for menu, ordering, takeaway and food availability.</p>
+        <div class="info">
+          <div><b>Phone:</b> <a style="color:#f8c96a" href="tel:9319594040">9319594040</a></div>
+          <div><b>WhatsApp:</b> <a style="color:#25D366" href="https://wa.me/919319594040" target="_blank">Message Now</a></div>
+          <div><b>Address:</b> Gate no 3, near Tivoli Garden Resort Hotel, Rajpur, Chhatarpur, New Delhi, Delhi 110068</div>
+          <div><b>Rating:</b> ⭐ 4.9 / 5.0 based on 274 reviews</div>
+          <div><b>Type:</b> Vegetarian restaurant • ₹1–200</div>
+        </div>
+      </div>
+      <div class="contact-box">
+        <iframe
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Gate%20no%203%2C%20near%20Tivoli%20Garden%20Resort%20Hotel%2C%20Rajpur%2C%20Chhatarpur%2C%20New%20Delhi%2C%20Delhi%20110068&output=embed">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>© 2026 Kasturi Foods</div>
+    <div>Premium vegetarian restaurant website demo</div>
+  </footer>
+
+  <a class="sticky" href="https://wa.me/919319594040?text=Hi%20Kasturi%20Foods%2C%20please%20share%20your%20menu." target="_blank">☘</a>
+
+  <script>
+    const revealItems = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.12 });
+    revealItems.forEach((item) => observer.observe(item));
+
+    document.querySelectorAll('.card, .food, .mini-panel').forEach((el) => {
+      el.addEventListener('mousemove', (e) => {
+        const rect = el.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const midX = rect.width / 2;
+        const midY = rect.height / 2;
+        const rotateY = ((x - midX) / midX) * 5;
+        const rotateX = -((y - midY) / midY) * 5;
+        el.style.transform = `translateY(-10px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      });
+      el.addEventListener('mouseleave', () => {
+        el.style.transform = '';
+      });
+    });
+  </script>
+</body>
+</html>
+"""
+
+path = Path("/mnt/data/kasturi_foods_premium_3d.html")
+path.write_text(html, encoding="utf-8")
+print(f"Created: {path}")
